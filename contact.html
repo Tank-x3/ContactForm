@@ -32,21 +32,8 @@
 
                 <div id="tool_area" class="hidden">
                     <label>対象のツール（任意）</label>
-                    <select id="tool_name">
-                        <option value="">指定なし / 全体</option>
-                        <option value="オリウマキャラガチャ">オリウマキャラガチャ</option>
-                        <option value="キャラシート作成機">キャラシート作成機</option>
-                        <option value="成績表ツール">成績表ツール</option>
-                        <option value="交流まとめツール">交流まとめツール</option>
-                        <option value="血統表ツール">血統表ツール</option>
-                        <option value="オリウマDB">オリウマDB</option>
-                        <option value="オリウマクイズ">オリウマクイズ</option>
-                        <option value="コーヒー淹れてよ">コーヒー淹れてよ</option>
-                        <option value="モブウマ娘メーカー">モブウマ娘メーカー</option>
-                        <option value="Writening入力支援">Writening入力支援</option>
-                        <option value="ライブシーンメモツール">ライブシーンメモツール</option>
-                        <option value="その他">その他</option>
-                    </select>
+                    <!-- 選択肢は tools.js のリストから script.js が自動生成する -->
+                    <select id="tool_name"></select>
                 </div>
 
                 <div id="env_area" class="hidden">
@@ -101,6 +88,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=1.0"></script>
+    <script src="tools.js?v=1.0"></script>
+    <script src="script.js?v=1.2"></script>
 </body>
 </html>
