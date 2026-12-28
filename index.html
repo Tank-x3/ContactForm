@@ -9,7 +9,7 @@
 <body id="page-index">
     <script>
         // 設定読み込み時のチラつき（FOUC）防止用
-        // script.jsの読み込みを待たずに、最速でクラスを適用します
+        // js/common.jsの読み込みを待たずに、最速でクラスを適用します
         if (localStorage.getItem('theme') === 'light') {
             document.body.classList.add('light-mode');
         }
@@ -33,6 +33,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=1.2"></script>
+    <script src="js/common.js?v=1.0"></script>
 </body>
 </html>

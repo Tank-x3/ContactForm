@@ -9,7 +9,7 @@
 <body id="page-contact">
     <script>
         // 設定読み込み時のチラつき（FOUC）防止用
-        // script.jsの読み込みを待たずに、最速でクラスを適用します
+        // js/common.jsの読み込みを待たずに、最速でクラスを適用します
         if (localStorage.getItem('theme') === 'light') {
             document.body.classList.add('light-mode');
         }
@@ -32,7 +32,7 @@
 
                 <div id="tool_area" class="hidden">
                     <label>対象のツール（任意）</label>
-                    <!-- 選択肢は tools.js のリストから script.js が自動生成する -->
+                    <!-- 選択肢は tools.js のリストから js/contact.js が自動生成する -->
                     <select id="tool_name"></select>
                 </div>
 
@@ -89,6 +89,7 @@
     </div>
 
     <script src="tools.js?v=1.0"></script>
-    <script src="script.js?v=1.2"></script>
+    <script src="js/common.js?v=1.0"></script>
+    <script src="js/contact.js?v=1.0"></script>
 </body>
 </html>
