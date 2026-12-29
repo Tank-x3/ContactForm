@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 管理者返信
             const adminArea = document.getElementById('admin_reply_area');
             if (d.adminReply) {
-                adminArea.innerHTML = d.adminReply.replace(/\n/g, '<br>'); // 改行対応
+                adminArea.innerHTML = String(d.adminReply).replace(/\n/g, '<br>'); // 改行対応
                 adminArea.classList.remove('hidden');
                 document.getElementById('no_reply_msg').classList.add('hidden');
             } else {

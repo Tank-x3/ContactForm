@@ -39,13 +39,13 @@ document.addEventListener('DOMContentLoaded', () => {
             div.className = "card message-item";
             div.innerHTML = `
                 <div style="margin-bottom:10px;">
-                    <span class="status-badge status-${item.status}">${item.status}</span>
+                    <span class="status-badge status-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span>
                     <small>${formatDate(item.timestamp)}</small>
-                    <strong>[${item.category}]</strong> ${item.tool ? '('+item.tool+')' : ''}
+                    <strong>[${escapeHtml(item.category)}]</strong> ${item.tool ? '('+escapeHtml(item.tool)+')' : ''}
                 </div>
                 <div style="background:var(--input-bg); padding:10px; margin-bottom:10px; white-space:pre-wrap; border:1px solid var(--border-color);">${escapeHtml(item.content)}</div>
-                ${item.env ? '<div style="font-size:0.8em; color:#888;">端末: ' + item.env + '</div>' : ''}
-                <div style="font-size:0.8em; color:#aaa; margin-top:5px;">User: ${escapeHtml(item.name)} (ID: ${item.id})</div>
+                ${item.env ? '<div style="font-size:0.8em; color:#888;">端末: ' + escapeHtml(item.env) + '</div>' : ''}
+                <div style="font-size:0.8em; color:#aaa; margin-top:5px;">User: ${escapeHtml(item.name)} (ID: ${escapeHtml(item.id)})</div>
                 
                 ${item.userReply ? '<div style="margin-top:10px; border-top:1px dashed #555; padding-top:5px; color:var(--text-color); white-space: pre-wrap;"><strong>ユーザー追記:</strong><br>' + escapeHtml(item.userReply) + '</div>' : ''}
 
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </select>
                 
                 <label>返信内容 (HTML可)</label>
-                <textarea id="reply-${item.rowIndex}" style="height:80px;">${item.adminReply || ""}</textarea>
+                <textarea id="reply-${item.rowIndex}" style="height:80px;">${escapeHtml(item.adminReply)}</textarea>
                 
                 <button onclick="updateTicket(${item.rowIndex})" class="btn" style="padding:8px; font-size:14px;">更新・返信</button>
             `;

@@ -81,7 +81,8 @@ function formatDate(dateStr) {
 // HTMLエスケープ
 function escapeHtml(str) {
     if(!str) return "";
-    return str.replace(/[&<>"']/g, function(match) {
+    // 数字だけの内容は、保存先から数値として返ってくることがあるため、文字列にそろえる
+    return String(str).replace(/[&<>"']/g, function(match) {
         const escape = {
             '&': '&amp;',
             '<': '&lt;',
