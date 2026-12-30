@@ -11,6 +11,8 @@ const CONTENT_TEMPLATES = {
         "【パスワード忘れの申請】",
         "キャラの名前：",
         "忘れたこと：",
+        "登録した時期（だいたいで構いません。覚えていなければ「覚えていない」）：",
+        "本人であることの説明（任意）：",
         "",
         "※パスワードそのものは書かないでください。"
     ].join('\n')
@@ -100,6 +102,8 @@ function applyUrlParams(categorySelect, toolSelect, contentInput) {
     const key = params.get('template');
     const template = Object.hasOwn(CONTENT_TEMPLATES, key) ? CONTENT_TEMPLATES[key] : "";
     if (template && !contentInput.value) contentInput.value = template;
+    // スマホの幅でも、ひな形の最後の注意書きまでスクロールせずに読める高さにする
+    if (template) contentInput.style.height = "280px";
     return template;
 }
 
